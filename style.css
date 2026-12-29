@@ -1,0 +1,18 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+video,canvas,.layer{position:fixed;inset:0;width:100%;height:100%}
+video{object-fit:contain;visibility:hidden}canvas{pointer-events:none}
+.layer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+#wait{background:#070b1f}
+#clock{font-size:14vw;font-variant-numeric:tabular-nums;line-height:1}
+button{font:inherit;font-size:18px;padding:.7em 1.6em;margin:4px;border:1px solid #e8c56a;border-radius:6px;background:none;color:#f7dc93;cursor:pointer}
+#go{background:#e8c56a;color:#070b1f;font-weight:bold;font-size:24px}button:disabled{opacity:.4}
+#hny{pointer-events:none;display:none;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900}
+#hny div{background:linear-gradient(#fffbe6,#ffd45c 45%,#b8801c 60%,#ffeaa0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1vw #000) drop-shadow(0 0 2vw #ffb300)}
+#year{font-size:24vw;line-height:1}#msg{font-size:6vw;white-space:nowrap}
+#hny.on{display:flex;animation:boom 1s cubic-bezier(.2,1.6,.4,1) both}
+#hny.small{justify-content:flex-end;padding-bottom:3vh;box-sizing:border-box}
+#hny.small #year{font-size:8vw}#hny.small #msg{font-size:3.5vw}
+#flash{background:#fff;opacity:0;pointer-events:none}#flash.on{animation:fl 1.2s ease-out}
+@keyframes boom{from{transform:scale(4);opacity:0}to{transform:none;opacity:1}}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#hny.on,#flash.on{animation:none}}
