@@ -1,5 +1,12 @@
 const $=id=>document.getElementById(id),v=$('v'),c=$('c'),g=c.getContext('2d');
-fetch('video.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>v.src=URL.createObjectURL(x)).catch(()=>v.src='video.mp4');
+v.src='video.mp4';v.preload='auto';v.load();
+let resumePending=false,videoReady=false;
+v.addEventListener('canplay',()=>{videoReady=true;resumePending=false});
+v.addEventListener('playing',()=>{resumePending=false});
+v.addEventListener('waiting',()=>{videoReady=false});
+v.addEventListener('stalled',()=>{videoReady=false});
+v.addEventListener('error',()=>{$('status').textContent='動画の読み込みに失敗しました。通信状態を確認して再読み込みしてください'});
+function resumeVideo(){if(!armed||resumePending||v.ended)return;resumePending=true;v.play().then(()=>{resumePending=false}).catch(()=>{resumePending=false;$('status').textContent='再生を再開できません。画面をタップしてください'});}
 v.onerror=()=>$('status').textContent='video.mp4が見つかりません。index.htmlと同じ場所に置いてください';
 v.onloadedmetadata=()=>{for(const i of['go','t1','t2','t3'])$(i).disabled=false;$('status').textContent='ボタンを押すと全画面になり、12/31 23:56:49に自動再生します'};
 const LEAD=191000;let offset=0,armed=false,fired=0,midnight,parts=[],timers=[];
@@ -35,13 +42,15 @@ setInterval(()=>{
   const n=rest>0&&rest<=10?rest:'',k=$('count');
   if(k.textContent!==String(n)){k.textContent=n;k.classList.remove('tick');if(n){void k.offsetWidth;k.classList.add('tick')}}
   if(el<v.duration-.2){
-    if(!v.seeking&&Math.abs(v.currentTime-el)>.35)v.currentTime=el;
-    if(v.paused)v.play().catch(()=>{$('status').textContent='画面をクリックしてください';$('wait').style.display='flex'});
+    if(!v.seeking&&videoReady&&Math.abs(v.currentTime-el)>1.5){
+      v.currentTime=Math.max(0,Math.min(v.duration-.1,el));
+    }
+    if(v.paused&&videoReady)resumeVideo();
   }
   if(!fired&&t>=midnight)celebrate();
   if(!ended&&el>=v.duration-.2)ending();
 },50);
-document.addEventListener('click',()=>{if(armed&&v.paused&&now()>=midnight-LEAD&&!v.ended)v.play()});
+document.addEventListener('click',()=>{if(armed&&v.paused&&now()>=midnight-LEAD&&!v.ended)resumeVideo()});
 const R=(a,z)=>a+Math.random()*(z-a);
 let rockets=[];
 function spark(x,y,a,s,h,l){parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l,col:`hsl(${h},100%,68%)`,r:c.width/640,gr:.05})}
