@@ -1,8 +1,11 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>年越しカウントダウン</title>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><title>年越しカウントダウン</title>
 <link rel="stylesheet" href="style.css"></head><body>
 <video id="v" playsinline preload="auto"></video>
-<div id="wait" class="layer"><div id="clock">--:--:--</div><div id="status">動画を読み込んでいます…</div>
-<div id="btns"><button id="go" disabled>本番待機を始める</button><br><button id="t1" disabled>テスト：再生開始の3秒前から</button><button id="t2" disabled>テスト：0時の8秒前から</button></div></div>
-<canvas id="c"></canvas><div id="flash" class="layer"></div>
+<div id="wait" class="layer"><div>0:00まで</div><div id="big">--:--:--</div><div id="clock">--:--:--</div><div id="status">動画を読み込んでいます…</div>
+<div id="btns"><button id="go" disabled>本番待機を始める</button><details><summary>動作テスト（本番では押さない）</summary><button id="t1" disabled>テスト：再生開始の3秒前から</button><button id="t2" disabled>テスト：0時の15秒前から</button><button id="t3" disabled>テスト：動画終了の10秒前から</button></details></div></div>
+<div id="end" class="layer"><div id="ey"></div><div id="eg">あけましておめでとうございます</div><div id="eto"></div></div>
+<div id="beams" class="layer"><i style="left:8%;--k:#ffd45c"></i><i style="left:30%;--k:#ff4d8d;animation-delay:-1.3s"></i><i style="left:70%;--k:#4dd2ff;animation-delay:-.6s"></i><i style="left:92%;--k:#ffd45c;animation-delay:-1.9s"></i></div>
+<div id="frame" class="layer"></div><canvas id="c"></canvas><div id="flash" class="layer"></div>
 <div id="hny" class="layer"><div id="year"></div><div id="msg">あけましておめでとうございます</div></div>
+<div id="count" class="layer"></div><div id="time"><span id="now"></span><span id="left"></span></div>
 <script src="script.js"></script></body></html>
